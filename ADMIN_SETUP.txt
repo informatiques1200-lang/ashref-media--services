@@ -1,0 +1,19 @@
+إعداد صلاحية الإدارة - Ashref Media Services
+===========================================
+
+UID الذي أرسلته لحساب الإدارة:
+AFVrYy2P68eOOcEoyZo9BJapZsD2
+
+الخطوة المتبقية داخل Firebase Console (لا يمكن تنفيذها من ملف التطبيق):
+1) افتح Firestore Database > Data.
+2) أنشئ collection باسم admins إذا لم تكن موجودة.
+3) أنشئ document ومعرّفه (Document ID) بالضبط:
+   AFVrYy2P68eOOcEoyZo9BJapZsD2
+4) أضف الحقل التالي:
+   role  |  string  |  admin
+5) احفظ الوثيقة.
+
+مهم: لا تنشئ وثيقة admins من التطبيق نفسه. قواعد Firestore تمنع ذلك عمداً.
+بعد إنشاء الوثيقة، انشر ملف firestore.rules من تبويب Rules ثم Publish.
+
+لا تشارك كلمة السر أو Service Account private key.
