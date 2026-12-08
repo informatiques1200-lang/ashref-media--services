@@ -1,6 +1,6 @@
-
+YAML
 name: Deploy to Firebase Hosting
-
+YAML
 on:
   push:
     branches:
