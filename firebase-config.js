@@ -1,4 +1,4 @@
-// Firebase Web App configuration for Ashref Media Services.
+// Firebase Web App configuration for Achref Service Info.
 // The Firebase Web API key identifies this project; it is not an admin credential.
 // Never place service-account private keys or user passwords in this file.
 export const firebaseConfig = {
