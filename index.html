@@ -300,6 +300,33 @@
       .grid { grid-template-columns: 1fr; }
       .row .btn { flex: 1 1 auto; }
     }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      left: 20px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 999px;
+      color: #fff;
+      background: #25D366;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 24px rgba(0,0,0,.25);
+    }
+    .whatsapp-float .wa-icon { font-size: 23px; line-height: 1; }
+    @media (max-width: 520px) {
+      .whatsapp-float { bottom: 15px; left: 12px; padding: 11px 15px; font-size: 14px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
@@ -333,6 +360,14 @@
   </main>
 
   <footer class="site-footer">© <span id="year"></span> Achref Service Info · جميع الحقوق محفوظة</footer>
+  <a class="whatsapp-float"
+     href="https://wa.me/21657155421"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="تواصل معنا عبر واتساب">
+    <span class="wa-icon" aria-hidden="true">☏</span>
+    <span>تواصل معنا</span>
+  </a>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script type="module" src="app.js"></script>
 </body>
