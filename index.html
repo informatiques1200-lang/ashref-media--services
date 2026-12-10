@@ -1,12 +1,252 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102d50"><meta name="description" content="Achref Service Info - خدمات الإعلامية والطباعة">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><title>Achref Service Info</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d50">
+<meta name="description" content="Achref Service Info - خدمات الإعلامية والطباعة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<title>Achref Service Info</title>
+
 <style>
-:root{--navy:#102d50;--gold:#d8b45e;--bg:#f3f6fa;--ink:#17283b;--muted:#718096;--line:#e4eaf1;--green:#16845b}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:900px;margin:auto;min-height:100vh;padding:16px 14px 40px}.head{background:linear-gradient(135deg,var(--navy),#1c466e);color:white;border-radius:22px;padding:18px;display:flex;align-items:center;gap:14px}.head img{width:84px;height:84px;flex:0 0 84px;object-fit:contain;background:white;border-radius:16px;padding:7px;display:block}.head h1{font-size:19px;margin:0;direction:ltr}.head p{margin:6px 0 0;color:#d8e4f1;font-size:13px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:14px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.btn{background:var(--navy);color:white;border-radius:11px;padding:12px 16px;font-weight:bold}.btn.gold{background:var(--gold);color:#102d50}.btn.light{background:#edf2f7;color:var(--navy)}.btn:disabled{opacity:.5}.full{width:100%}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:bold;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #dce4ed;border-radius:10px;background:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}.service{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}.service h3{font-size:15px;margin:5px 0}.price{font-weight:bold;color:var(--navy)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.grow{flex:1}.tag{background:#edf3f9;border-radius:30px;padding:5px 9px;font-size:11px}.order{padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:white}.status{color:#805d14;background:#fff3d5;border-radius:20px;padding:5px 9px;font-size:11px}.status.done{background:#e4f5ec;color:#176344}.status.progress{background:#e8f0fb;color:#285c91}.hidden{display:none!important}.notice{padding:11px;background:#fff7e7;color:#74531a;border-radius:10px;font-size:12px;line-height:1.7}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tabs button{background:white;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.tabs button.active{background:var(--navy);color:white}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.stat{background:#f4f7fa;border-radius:12px;padding:13px}.stat b{display:block;font-size:22px;color:var(--navy);margin-top:6px}.danger{color:#a33}.ltr{direction:ltr;text-align:left}small{color:var(--muted)}
-</style></head><body><div class="app">
-<header class="head"><img src="assets/logo.svg" alt="Achref Service Info" onerror="this.style.display='none'"><div><h1>Achref Service Info</h1><p>خدمات الإعلامية والطباعة · مرحبا بيك</p></div></header>
-<div id="app"><section class="panel"><h2>جاري تشغيل التطبيق...</h2><p class="muted">يرجى الانتظار</p></section></div>
+:root{
+  --navy:#102d50;
+  --blue:#1c466e;
+  --gold:#d8b45e;
+  --green:#16845b;
+  --bg:#f2f5f9;
+  --ink:#17283b;
+  --muted:#718096;
+  --line:#e5eaf0;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:Tahoma,Arial,sans-serif;
+  color:var(--ink);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.app{
+  max-width:960px;
+  margin:auto;
+  min-height:100vh;
+  padding:18px 14px 45px;
+}
+.head{
+  background:linear-gradient(135deg,#102d50,#24547d);
+  color:white;
+  border-radius:24px;
+  padding:22px;
+  display:flex;
+  align-items:center;
+  gap:17px;
+  box-shadow:0 8px 24px #102d5025;
+  border-bottom:4px solid var(--gold);
+}
+.head img{
+  width:88px;
+  height:88px;
+  flex:0 0 88px;
+  object-fit:contain;
+  background:white;
+  border-radius:19px;
+  padding:7px;
+  display:block;
+}
+.head h1{
+  font-size:21px;
+  margin:0;
+  direction:ltr;
+}
+.head p{
+  margin:8px 0 0;
+  color:#dce8f5;
+  font-size:13px;
+  line-height:1.7;
+}
+.panel{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:20px;
+  margin-top:16px;
+  box-shadow:0 4px 15px #17283b08;
+}
+h2{font-size:20px;color:var(--navy);margin-top:0}
+h3{color:var(--navy)}
+.muted{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+.btn{
+  background:var(--navy);
+  color:white;
+  border-radius:12px;
+  padding:13px 17px;
+  font-weight:bold;
+  transition:.2s;
+}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#102d50}
+.btn.light{background:#edf2f7;color:var(--navy)}
+.btn:disabled{opacity:.5}
+.full{width:100%}
+.field{
+  display:grid;
+  gap:8px;
+  margin:14px 0;
+}
+.field label{font-weight:bold;font-size:13px;color:var(--navy)}
+.field input,.field textarea,.field select{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce4ed;
+  border-radius:12px;
+  background:#fbfcfe;
+  outline:none;
+  transition:.2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #16845b18;
+  background:white;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
+}
+.service{
+  background:linear-gradient(145deg,#fff,#f8fafc);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:17px;
+  transition:.2s;
+}
+.service:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px #102d5012;
+  border-color:#d8b45e;
+}
+.service h3{font-size:15px;margin:9px 0}
+.service>div:first-child{font-size:27px}
+.price{font-weight:bold;color:var(--green);margin-top:10px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.tag{
+  background:#eaf5ef;
+  color:var(--green);
+  border-radius:30px;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:bold;
+}
+.order{
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin:11px 0;
+  background:#fff;
+}
+.status{
+  color:#805d14;
+  background:#fff3d5;
+  border-radius:20px;
+  padding:6px 11px;
+  font-size:11px;
+}
+.status.done{background:#e4f5ec;color:#176344}
+.status.progress{background:#e8f0fb;color:#285c91}
+.notice{
+  padding:13px;
+  background:#fff8e9;
+  color:#74531a;
+  border:1px solid #f3e4bd;
+  border-radius:12px;
+  font-size:12px;
+  line-height:1.8;
+}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:16px 0;
+}
+.tabs button{
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:11px 14px;
+  font-weight:bold;
+}
+.tabs button.active{
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:11px;
+  margin-top:16px;
+}
+.stat{
+  background:#f3f7fa;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px;
+  color:var(--muted);
+  font-size:13px;
+}
+.stat b{
+  display:block;
+  font-size:21px;
+  color:var(--navy);
+  margin-top:9px;
+  overflow-wrap:anywhere;
+}
+.danger{color:#a33}
+.ltr{direction:ltr;text-align:left}
+small{color:var(--muted)}
+.hidden{display:none!important}
+#app{padding-bottom:20px}
+@media(max-width:520px){
+  .app{padding:12px 10px 30px}
+  .head{padding:16px;border-radius:19px;gap:12px}
+  .head img{width:70px;height:70px;flex-basis:70px}
+  .head h1{font-size:17px}
+  .head p{font-size:12px}
+  .panel{padding:15px;border-radius:16px}
+  .tabs button{flex:1;padding:10px 7px;font-size:12px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+<header class="head">
+<img src="assets/logo.svg" alt="Achref Service Info" onerror="this.style.display='none'">
+<div>
+<h1>Achref Service Info</h1>
+<p>خدمات الإعلامية والطباعة · مرحبا بيك</p>
 </div>
-<script type="module" src="app.js"></script></body></html>
+</header>
+
+<div id="app">
+<section class="panel">
+<h2>جاري تشغيل التطبيق...</h2>
+<p class="muted">يرجى الانتظار</p>
+</section>
+</div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
