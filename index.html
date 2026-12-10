@@ -324,6 +324,32 @@
       box-shadow: 0 9px 24px rgba(0,0,0,.25);
     }
     .whatsapp-float .wa-icon { font-size: 23px; line-height: 1; }
+    .download-float {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 999px;
+      color: #fff;
+      background: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .download-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 24px rgba(0,0,0,.25);
+    }
+    @media (max-width: 520px) {
+      .download-float { bottom: 15px; right: 12px; padding: 11px 15px; font-size: 14px; }
+    }
     @media (max-width: 520px) {
       .whatsapp-float { bottom: 15px; left: 12px; padding: 11px 15px; font-size: 14px; }
     }
@@ -367,6 +393,13 @@
      aria-label="تواصل معنا عبر واتساب">
     <span class="wa-icon" aria-hidden="true">☏</span>
     <span>تواصل معنا</span>
+  </a>
+  <a class="download-float"
+     href="https://github.com/informatiques1200-lang/ashref-media--services/releases/download/v1.0.0/achref-service-info.apk"
+     aria-label="تحميل تطبيق Achref Service Info لنظام Android"
+     download>
+    <span aria-hidden="true">📲</span>
+    <span>تحميل التطبيق</span>
   </a>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script type="module" src="app.js"></script>
