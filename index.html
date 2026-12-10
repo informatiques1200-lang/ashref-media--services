@@ -1,252 +1,287 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102d50">
-<meta name="description" content="Achref Service Info - خدمات الإعلامية والطباعة">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<title>Achref Service Info</title>
-
-<style>
-:root{
-  --navy:#102d50;
-  --blue:#1c466e;
-  --gold:#d8b45e;
-  --green:#16845b;
-  --bg:#f2f5f9;
-  --ink:#17283b;
-  --muted:#718096;
-  --line:#e5eaf0;
-  --white:#fff;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  font-family:Tahoma,Arial,sans-serif;
-  color:var(--ink);
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0}
-.app{
-  max-width:960px;
-  margin:auto;
-  min-height:100vh;
-  padding:18px 14px 45px;
-}
-.head{
-  background:linear-gradient(135deg,#102d50,#24547d);
-  color:white;
-  border-radius:24px;
-  padding:22px;
-  display:flex;
-  align-items:center;
-  gap:17px;
-  box-shadow:0 8px 24px #102d5025;
-  border-bottom:4px solid var(--gold);
-}
-.head img{
-  width:88px;
-  height:88px;
-  flex:0 0 88px;
-  object-fit:contain;
-  background:white;
-  border-radius:19px;
-  padding:7px;
-  display:block;
-}
-.head h1{
-  font-size:21px;
-  margin:0;
-  direction:ltr;
-}
-.head p{
-  margin:8px 0 0;
-  color:#dce8f5;
-  font-size:13px;
-  line-height:1.7;
-}
-.panel{
-  background:var(--white);
-  border:1px solid var(--line);
-  border-radius:19px;
-  padding:20px;
-  margin-top:16px;
-  box-shadow:0 4px 15px #17283b08;
-}
-h2{font-size:20px;color:var(--navy);margin-top:0}
-h3{color:var(--navy)}
-.muted{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
-.btn{
-  background:var(--navy);
-  color:white;
-  border-radius:12px;
-  padding:13px 17px;
-  font-weight:bold;
-  transition:.2s;
-}
-.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.btn.gold{background:var(--gold);color:#102d50}
-.btn.light{background:#edf2f7;color:var(--navy)}
-.btn:disabled{opacity:.5}
-.full{width:100%}
-.field{
-  display:grid;
-  gap:8px;
-  margin:14px 0;
-}
-.field label{font-weight:bold;font-size:13px;color:var(--navy)}
-.field input,.field textarea,.field select{
-  width:100%;
-  padding:13px;
-  border:1px solid #dce4ed;
-  border-radius:12px;
-  background:#fbfcfe;
-  outline:none;
-  transition:.2s;
-}
-.field input:focus,.field textarea:focus,.field select:focus{
-  border-color:var(--green);
-  box-shadow:0 0 0 3px #16845b18;
-  background:white;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:13px;
-}
-.service{
-  background:linear-gradient(145deg,#fff,#f8fafc);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:17px;
-  transition:.2s;
-}
-.service:hover{
-  transform:translateY(-3px);
-  box-shadow:0 8px 20px #102d5012;
-  border-color:#d8b45e;
-}
-.service h3{font-size:15px;margin:9px 0}
-.service>div:first-child{font-size:27px}
-.price{font-weight:bold;color:var(--green);margin-top:10px}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.grow{flex:1}
-.tag{
-  background:#eaf5ef;
-  color:var(--green);
-  border-radius:30px;
-  padding:7px 12px;
-  font-size:12px;
-  font-weight:bold;
-}
-.order{
-  padding:15px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  margin:11px 0;
-  background:#fff;
-}
-.status{
-  color:#805d14;
-  background:#fff3d5;
-  border-radius:20px;
-  padding:6px 11px;
-  font-size:11px;
-}
-.status.done{background:#e4f5ec;color:#176344}
-.status.progress{background:#e8f0fb;color:#285c91}
-.notice{
-  padding:13px;
-  background:#fff8e9;
-  color:#74531a;
-  border:1px solid #f3e4bd;
-  border-radius:12px;
-  font-size:12px;
-  line-height:1.8;
-}
-.tabs{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:16px 0;
-}
-.tabs button{
-  background:white;
-  color:var(--navy);
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:11px 14px;
-  font-weight:bold;
-}
-.tabs button.active{
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:11px;
-  margin-top:16px;
-}
-.stat{
-  background:#f3f7fa;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:15px;
-  color:var(--muted);
-  font-size:13px;
-}
-.stat b{
-  display:block;
-  font-size:21px;
-  color:var(--navy);
-  margin-top:9px;
-  overflow-wrap:anywhere;
-}
-.danger{color:#a33}
-.ltr{direction:ltr;text-align:left}
-small{color:var(--muted)}
-.hidden{display:none!important}
-#app{padding-bottom:20px}
-@media(max-width:520px){
-  .app{padding:12px 10px 30px}
-  .head{padding:16px;border-radius:19px;gap:12px}
-  .head img{width:70px;height:70px;flex-basis:70px}
-  .head h1{font-size:17px}
-  .head p{font-size:12px}
-  .panel{padding:15px;border-radius:16px}
-  .tabs button{flex:1;padding:10px 7px;font-size:12px}
-  .grid{grid-template-columns:1fr}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d50">
+  <meta name="description" content="Achref Service Info - خدمات الإعلامية والطباعة">
+  <title>Achref Service Info</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102d50;
+      --navy-2: #173f68;
+      --blue: #1c466e;
+      --gold: #d8b45e;
+      --green: #16845b;
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --ink: #17283b;
+      --muted: #718096;
+      --line: #e5eaf0;
+      --shadow: 0 12px 34px rgba(16,45,80,.08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(216,180,94,.13), transparent 25rem),
+        var(--bg);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    button, input, select, textarea { font: inherit; }
+    .site-header {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(125deg, #0b2441 0%, var(--navy) 52%, #1b5276 100%);
+      padding: 26px 18px 36px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .site-header::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      left: -90px;
+      top: -145px;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.025), 0 0 0 58px rgba(255,255,255,.02);
+      pointer-events: none;
+    }
+    .header-inner, .page-wrap {
+      width: min(1100px, 100%);
+      margin-inline: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      padding: 7px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.16);
+    }
+    .brand h1 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.8rem); line-height: 1.3; }
+    .brand p { margin: 4px 0 0; color: rgba(255,255,255,.78); font-size: .92rem; }
+    .header-note {
+      position: relative;
+      z-index: 1;
+      margin: 24px 0 0;
+      max-width: 680px;
+    }
+    .header-note strong { display: block; font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.4; }
+    .header-note span { color: rgba(255,255,255,.78); display: block; margin-top: 7px; }
+    .gold-line {
+      width: 58px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 9px;
+      margin-top: 14px;
+    }
+    .page-wrap { padding: 26px 16px 42px; }
+    #app { min-height: 260px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(229,234,240,.9);
+      border-radius: var(--radius);
+      padding: clamp(18px, 3vw, 26px);
+      margin: 0 0 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel h2, .panel h3 { color: var(--navy); margin: 0 0 12px; line-height: 1.4; }
+    .panel h2 { font-size: 1.35rem; }
+    .panel h3 { font-size: 1.08rem; }
+    .muted { color: var(--muted); }
+    .notice {
+      padding: 13px 15px;
+      background: #f1f7f4;
+      color: #27664f;
+      border: 1px solid #d8eee3;
+      border-radius: 13px;
+      font-size: .92rem;
+    }
+    .field { margin: 14px 0; }
+    .field label { display: block; color: var(--navy); font-weight: 700; margin-bottom: 7px; }
+    .field input, .field select, .field textarea {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      color: var(--ink);
+      background: #fbfcfe;
+      border: 1px solid #dce4ed;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(28,70,110,.1);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(16,45,80,.15);
+      transition: transform .15s, filter .15s;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn.full { width: 100%; }
+    .btn.gold { background: linear-gradient(135deg, #c39a3e, var(--gold)); color: #243246; }
+    .btn.light { color: var(--navy); background: #edf3f8; box-shadow: none; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 9px;
+      background: #e9eff5;
+      border: 1px solid #dfe7ef;
+      border-radius: 16px;
+    }
+    .tabs button {
+      flex: 1 1 auto;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 11px;
+      color: #4c6075;
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tabs button.active { color: #fff; background: var(--navy); box-shadow: 0 5px 12px rgba(16,45,80,.15); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .service {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(160deg, #fff, #f9fbfd);
+      transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .service:hover { transform: translateY(-3px); border-color: #d7c18b; box-shadow: 0 10px 22px rgba(16,45,80,.08); }
+    .service > div:first-child { font-size: 1.8rem; }
+    .service h3 { margin: 8px 0 5px; }
+    .service p { margin: 0 0 10px; font-size: .92rem; }
+    .price { color: var(--green); font-weight: 800; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .grow { flex: 1 1 auto; min-width: 0; }
+    .tag, .status {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: var(--green);
+      background: #eaf6f0;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .status.done { color: #16734d; background: #e6f5ec; }
+    .status.progress { color: #946b13; background: #fff5dc; }
+    .order {
+      padding: 15px;
+      margin: 12px 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fcfdff;
+    }
+    .order p { margin: 8px 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 16px; }
+    .stat {
+      padding: 15px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .stat b { display: block; color: var(--navy); font-size: 1.35rem; margin-top: 5px; }
+    .ltr { direction: ltr; text-align: left; }
+    .site-footer {
+      text-align: center;
+      color: #7a8796;
+      padding: 8px 16px 28px;
+      font-size: .85rem;
+    }
+    @media (min-width: 760px) {
+      .site-header { padding: 30px 26px 42px; }
+      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+      .header-note { margin: 0; max-width: 470px; }
+      .page-wrap { padding-top: 32px; }
+    }
+    @media (max-width: 520px) {
+      .site-header { padding: 20px 15px 28px; }
+      .brand-logo { width: 54px; height: 54px; border-radius: 15px; }
+      .brand p { font-size: .82rem; }
+      .header-note { margin-top: 20px; }
+      .page-wrap { padding: 17px 11px 30px; }
+      .panel { border-radius: 16px; padding: 17px; }
+      .tabs { gap: 5px; padding: 6px; }
+      .tabs button { flex: 1 1 42%; font-size: .9rem; }
+      .grid { grid-template-columns: 1fr; }
+      .row .btn { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
 </head>
-
 <body>
-<div class="app">
-<header class="head">
-<img src="assets/logo.svg" alt="Achref Service Info" onerror="this.style.display='none'">
-<div>
-<h1>Achref Service Info</h1>
-<p>خدمات الإعلامية والطباعة · مرحبا بيك</p>
-</div>
-</header>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo.svg" alt="شعار Achref Service Info" onerror="this.style.display='none'">
+        <div>
+          <h1>Achref Service Info</h1>
+          <p>خدمات الإعلامية والطباعة · مرحبا بيك</p>
+        </div>
+      </div>
+      <div class="header-note">
+        <strong>حلولك الرقمية وخدماتك، في بلاصة واحدة</strong>
+        <span>صيانة الحواسيب، الطباعة، التصميم والخدمات الرقمية بكل سهولة.</span>
+        <div class="gold-line"></div>
+      </div>
+    </div>
+  </header>
 
-<div id="app">
-<section class="panel">
-<h2>جاري تشغيل التطبيق...</h2>
-<p class="muted">يرجى الانتظار</p>
-</section>
-</div>
-</div>
+  <main class="page-wrap">
+    <div id="app">
+      <section class="panel">
+        <h2>مرحبا بيك في Achref Service Info</h2>
+        <p class="muted">جاري تحضير الخدمات...</p>
+      </section>
+    </div>
+  </main>
 
-<script type="module" src="app.js"></script>
+  <footer class="site-footer">© <span id="year"></span> Achref Service Info · جميع الحقوق محفوظة</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
