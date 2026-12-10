@@ -181,17 +181,69 @@
     .tabs button.active { color: #fff; background: var(--navy); box-shadow: 0 5px 12px rgba(16,45,80,.15); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
     .service {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: linear-gradient(160deg, #fff, #f9fbfd);
-      transition: transform .18s, box-shadow .18s, border-color .18s;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 218px;
+      padding: 21px;
+      border: 1px solid #e1e8ef;
+      border-radius: 19px;
+      background: linear-gradient(150deg, #fff 0%, #fbfcfe 72%, #f4f7fa 100%);
+      box-shadow: 0 7px 20px rgba(16,45,80,.045);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
-    .service:hover { transform: translateY(-3px); border-color: #d7c18b; box-shadow: 0 10px 22px rgba(16,45,80,.08); }
-    .service > div:first-child { font-size: 1.8rem; }
-    .service h3 { margin: 8px 0 5px; }
-    .service p { margin: 0 0 10px; font-size: .92rem; }
-    .price { color: var(--green); font-weight: 800; }
+    .service::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      top: -62px;
+      left: -45px;
+      background: rgba(216,180,94,.13);
+    }
+    .service::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold), var(--green));
+      opacity: .9;
+    }
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: #d7c18b;
+      box-shadow: 0 15px 30px rgba(16,45,80,.11);
+    }
+    .service > div:first-child {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 12px;
+      border: 1px solid #eee4ca;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #fff9e9, #f7efd9);
+      font-size: 1.85rem;
+      box-shadow: 0 5px 12px rgba(151,119,48,.08);
+    }
+    .service h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.04rem; }
+    .service p { margin: 0 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .service .price {
+      margin-top: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #11734e;
+      background: #e9f6ef;
+      font-size: .9rem;
+      font-weight: 800;
+    }
     .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
     .grow { flex: 1 1 auto; min-width: 0; }
     .tag, .status {
