@@ -1,4 +1,5 @@
- <!doctype html>
+
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
@@ -6,8 +7,10 @@
   <meta name="theme-color" content="#102d50">
   <meta name="description" content="Achref Service Info - خدمات الإعلامية والطباعة">
   <title>Achref Service Info</title>
+
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
   <style>
     :root {
       color-scheme: light;
@@ -24,8 +27,11 @@
       --shadow: 0 12px 34px rgba(16,45,80,.08);
       --radius: 20px;
     }
+
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -36,7 +42,9 @@
       font-family: Tahoma, Arial, sans-serif;
       line-height: 1.65;
     }
+
     button, input, select, textarea { font: inherit; }
+
     .site-header {
       position: relative;
       overflow: hidden;
@@ -45,6 +53,7 @@
       padding: 26px 18px 36px;
       border-bottom: 4px solid var(--gold);
     }
+
     .site-header::after {
       content: "";
       position: absolute;
@@ -57,10 +66,12 @@
       box-shadow: 0 0 0 28px rgba(255,255,255,.025), 0 0 0 58px rgba(255,255,255,.02);
       pointer-events: none;
     }
+
     .header-inner, .page-wrap {
       width: min(1100px, 100%);
       margin-inline: auto;
     }
+
     .brand {
       display: flex;
       align-items: center;
@@ -68,6 +79,7 @@
       position: relative;
       z-index: 1;
     }
+
     .brand-logo {
       width: 62px;
       height: 62px;
@@ -77,16 +89,38 @@
       border-radius: 18px;
       box-shadow: 0 8px 22px rgba(0,0,0,.16);
     }
-    .brand h1 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.8rem); line-height: 1.3; }
-    .brand p { margin: 4px 0 0; color: rgba(255,255,255,.78); font-size: .92rem; }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      line-height: 1.3;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: rgba(255,255,255,.78);
+      font-size: .92rem;
+    }
+
     .header-note {
       position: relative;
       z-index: 1;
       margin: 24px 0 0;
       max-width: 680px;
     }
-    .header-note strong { display: block; font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.4; }
-    .header-note span { color: rgba(255,255,255,.78); display: block; margin-top: 7px; }
+
+    .header-note strong {
+      display: block;
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      line-height: 1.4;
+    }
+
+    .header-note span {
+      color: rgba(255,255,255,.78);
+      display: block;
+      margin-top: 7px;
+    }
+
     .gold-line {
       width: 58px;
       height: 4px;
@@ -94,8 +128,11 @@
       border-radius: 9px;
       margin-top: 14px;
     }
+
     .page-wrap { padding: 26px 16px 42px; }
+
     #app { min-height: 260px; }
+
     .panel {
       background: var(--surface);
       border: 1px solid rgba(229,234,240,.9);
@@ -104,10 +141,17 @@
       margin: 0 0 18px;
       box-shadow: var(--shadow);
     }
-    .panel h2, .panel h3 { color: var(--navy); margin: 0 0 12px; line-height: 1.4; }
+
+    .panel h2, .panel h3 {
+      color: var(--navy);
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+
     .panel h2 { font-size: 1.35rem; }
     .panel h3 { font-size: 1.08rem; }
     .muted { color: var(--muted); }
+
     .notice {
       padding: 13px 15px;
       background: #f1f7f4;
@@ -116,8 +160,16 @@
       border-radius: 13px;
       font-size: .92rem;
     }
+
     .field { margin: 14px 0; }
-    .field label { display: block; color: var(--navy); font-weight: 700; margin-bottom: 7px; }
+
+    .field label {
+      display: block;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
     .field input, .field select, .field textarea {
       display: block;
       width: 100%;
@@ -130,12 +182,15 @@
       outline: none;
       transition: border-color .2s, box-shadow .2s, background .2s;
     }
+
     .field textarea { min-height: 100px; resize: vertical; }
+
     .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--blue);
       background: #fff;
       box-shadow: 0 0 0 3px rgba(28,70,110,.1);
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -152,11 +207,13 @@
       box-shadow: 0 6px 14px rgba(16,45,80,.15);
       transition: transform .15s, filter .15s;
     }
+
     .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn:active { transform: translateY(0); }
     .btn.full { width: 100%; }
     .btn.gold { background: linear-gradient(135deg, #c39a3e, var(--gold)); color: #243246; }
     .btn.light { color: var(--navy); background: #edf3f8; box-shadow: none; }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -167,6 +224,7 @@
       border: 1px solid #dfe7ef;
       border-radius: 16px;
     }
+
     .tabs button {
       flex: 1 1 auto;
       min-height: 42px;
@@ -178,8 +236,19 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tabs button.active { color: #fff; background: var(--navy); box-shadow: 0 5px 12px rgba(16,45,80,.15); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+
+    .tabs button.active {
+      color: #fff;
+      background: var(--navy);
+      box-shadow: 0 5px 12px rgba(16,45,80,.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
     .service {
       position: relative;
       isolation: isolate;
@@ -195,6 +264,7 @@
       box-shadow: 0 7px 20px rgba(16,45,80,.045);
       transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
+
     .service::before {
       content: "";
       position: absolute;
@@ -206,6 +276,7 @@
       left: -45px;
       background: rgba(216,180,94,.13);
     }
+
     .service::after {
       content: "";
       position: absolute;
@@ -216,11 +287,13 @@
       background: linear-gradient(180deg, var(--gold), var(--green));
       opacity: .9;
     }
+
     .service:hover {
       transform: translateY(-5px);
       border-color: #d7c18b;
       box-shadow: 0 15px 30px rgba(16,45,80,.11);
     }
+
     .service > div:first-child {
       display: grid;
       place-items: center;
@@ -233,8 +306,10 @@
       font-size: 1.85rem;
       box-shadow: 0 5px 12px rgba(151,119,48,.08);
     }
+
     .service h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.04rem; }
     .service p { margin: 0 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+
     .service .price {
       margin-top: auto;
       padding: 6px 12px;
@@ -244,8 +319,10 @@
       font-size: .9rem;
       font-weight: 800;
     }
+
     .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
     .grow { flex: 1 1 auto; min-width: 0; }
+
     .tag, .status {
       display: inline-flex;
       align-items: center;
@@ -256,8 +333,10 @@
       font-size: .82rem;
       font-weight: 700;
     }
+
     .status.done { color: #16734d; background: #e6f5ec; }
     .status.progress { color: #946b13; background: #fff5dc; }
+
     .order {
       padding: 15px;
       margin: 12px 0;
@@ -265,8 +344,16 @@
       border-radius: 14px;
       background: #fcfdff;
     }
+
     .order p { margin: 8px 0; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 16px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
     .stat {
       padding: 15px;
       border-radius: 14px;
@@ -274,20 +361,35 @@
       color: var(--muted);
       font-size: .9rem;
     }
-    .stat b { display: block; color: var(--navy); font-size: 1.35rem; margin-top: 5px; }
+
+    .stat b {
+      display: block;
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-top: 5px;
+    }
+
     .ltr { direction: ltr; text-align: left; }
+
     .site-footer {
       text-align: center;
       color: #7a8796;
       padding: 8px 16px 28px;
       font-size: .85rem;
     }
+
     @media (min-width: 760px) {
       .site-header { padding: 30px 26px 42px; }
-      .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 35px;
+      }
       .header-note { margin: 0; max-width: 470px; }
       .page-wrap { padding-top: 32px; }
     }
+
     @media (max-width: 520px) {
       .site-header { padding: 20px 15px 28px; }
       .brand-logo { width: 54px; height: 54px; border-radius: 15px; }
@@ -300,64 +402,56 @@
       .grid { grid-template-columns: 1fr; }
       .row .btn { flex: 1 1 auto; }
     }
+
+    .whatsapp-float, .download-float {
+      position: fixed;
+      bottom: 22px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 999px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+      transition: transform .2s, box-shadow .2s;
+    }
+
     .whatsapp-float {
-      position: fixed;
-      bottom: 22px;
       left: 20px;
-      z-index: 9999;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 19px;
-      border: 2px solid rgba(255,255,255,.9);
-      border-radius: 999px;
-      color: #fff;
       background: #25D366;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.2);
-      transition: transform .2s, box-shadow .2s;
     }
-    .whatsapp-float:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 9px 24px rgba(0,0,0,.25);
-    }
-    .whatsapp-float .wa-icon { font-size: 23px; line-height: 1; }
+
     .download-float {
-      position: fixed;
       right: 20px;
-      bottom: 22px;
-      z-index: 9999;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 19px;
-      border: 2px solid rgba(255,255,255,.9);
-      border-radius: 999px;
-      color: #fff;
       background: var(--navy);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.2);
-      transition: transform .2s, box-shadow .2s;
     }
-    .download-float:hover {
+
+    .whatsapp-float:hover, .download-float:hover {
       transform: translateY(-3px);
       box-shadow: 0 9px 24px rgba(0,0,0,.25);
     }
+
+    .whatsapp-float .wa-icon { font-size: 23px; line-height: 1; }
+
     @media (max-width: 520px) {
       .download-float { bottom: 15px; right: 12px; padding: 11px 15px; font-size: 14px; }
-    }
-    @media (max-width: 520px) {
       .whatsapp-float { bottom: 15px; left: 12px; padding: 11px 15px; font-size: 14px; }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="header-inner">
@@ -368,6 +462,7 @@
           <p>خدمات الإعلامية والطباعة · مرحبا بيك</p>
         </div>
       </div>
+
       <div class="header-note">
         <strong>حلولك الرقمية وخدماتك، في بلاصة واحدة</strong>
         <span>صيانة الحواسيب، الطباعة، التصميم والخدمات الرقمية بكل سهولة.</span>
@@ -385,7 +480,10 @@
     </div>
   </main>
 
-  <footer class="site-footer">© <span id="year"></span> Achref Service Info · جميع الحقوق محفوظة</footer>
+  <footer class="site-footer">
+    © <span id="year"></span> Achref Service Info · جميع الحقوق محفوظة
+  </footer>
+
   <a class="whatsapp-float"
      href="https://wa.me/21657155421"
      target="_blank"
@@ -394,14 +492,37 @@
     <span class="wa-icon" aria-hidden="true">☏</span>
     <span>تواصل معنا</span>
   </a>
+
   <a class="download-float"
      href="https://github.com/informatiques1200-lang/ashref-media--services/releases/download/v1.0.0/achref-service-info.apk"
-     aria-label="تحميل تطبيق Achref Service Info لنظام Android"
-     download>
+     aria-label="تحميل تطبيق Achref Service Info لنظام Android">
     <span aria-hidden="true">📲</span>
     <span>تحميل التطبيق</span>
   </a>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const registration = await navigator.serviceWorker.register(
+            './service-worker.js',
+            { updateViaCache: 'none' }
+          );
+
+          await registration.update();
+
+          console.log('Achref Service Info: Updates enabled');
+
+        } catch (error) {
+          console.error('Service Worker error:', error);
+        }
+      });
+    }
+  </script>
+
   <script type="module" src="app.js"></script>
 </body>
 </html>
